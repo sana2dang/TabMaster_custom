@@ -1,51 +1,19 @@
-import {
-    DialogButton,
-    Field,
-    Focusable,
-    Navigation,
-    showContextMenu,
-    quickAccessMenuClasses,
-    showModal,
-    ConfirmModal,
-} from '@decky/ui'
+import { DialogButton, Field, Focusable, quickAccessMenuClasses } from '@decky/ui'
 import { useState } from 'react'
-
-import { FaBookmark, FaArrowUpFromBracket, FaArrowRightToBracket } from 'react-icons/fa6'
 
 import { useTabMasterContext, CustomTabContainer, TabMasterManager } from '@state'
 
 import { QamStyles } from '../styles/QamStyles'
-import { MicroSDeckInstallState, MicroSDeckInterop, microSDeckLibVersion, PythonInterop, LogController } from '@lib'
+import { MicroSDeckInstallState, MicroSDeckInterop, microSDeckLibVersion, LogController } from '@lib'
 import { MicroSDeckNotice } from './MicroSDeckNotice'
-import { TabProfilesMenu } from '../context-menus/TabProfileMenu'
 import { GITHUB_URL, DISCORD_URL } from '../../constants'
 import { InvalidSettingsNotice } from './InvalidSettingsNotice'
 import { TabsPanelSection } from './TabsPanelSection'
 import { ErrorNotice } from './ErrorNotice'
 import { trans_string as t } from '@utils'
-import { FaCog } from 'react-icons/fa'
 
 export type TabIdEntryType = {
     id: string
-}
-
-const restartSteam = () => {
-    SteamClient.System.RestartPC()
-}
-
-const showRestartConfirm = () => {
-    showModal(
-        <ConfirmModal
-            strTitle={t('TITLE_RESTART_STEAM', 'Restart Steam?')}
-            strCancelButtonText={t('LABEL_RESTART_LATER', 'Later')}
-            strOKButtonText={t('LABEL_RESTART_NOW', 'Restart Now')}
-            strDescription={t(
-                'MESSAGE_RESTART_REASON',
-                'Your backup has been restored. TabMaster has been set to not save changes until you restart to avoid overwriting your restored settings. It is strongly recommend to restart as soon as possible'
-            )}
-            onOK={restartSteam}
-        />
-    )
 }
 
 /**
@@ -60,33 +28,6 @@ export const QuickAccessContent = ({}) => {
     const microSDeckInstallState = MicroSDeckInterop.getInstallState()
     const isMicroSDeckInstalled = microSDeckInstallState === MicroSDeckInstallState.VERSION_COMPATIBLE
     const hasSdTabs = !!visibleTabsList.find(tabContainer => (tabContainer as CustomTabContainer).dependsOnMicroSDeck)
-
-    const handleRestorePrompt = async () => {
-        const path = await PythonInterop.openJSONFile()
-        if (path instanceof Error) {
-            LogController.raiseError('TabMaster encountered a problem opening the filepicker.', path.message)
-            return
-        }
-
-        await PythonInterop.restoreSettings(path)
-
-        showRestartConfirm()
-    }
-
-    const handleBackupPrompt = async () => {
-        const path = await PythonInterop.openFolder()
-        if (path instanceof Error) {
-            LogController.raiseError('TabMaster encountered a problem opening the filepicker.', path.message)
-            return
-        }
-
-        const success = await PythonInterop.backupSettings(path)
-        if (success) {
-            PythonInterop.toast('Success!', 'Settings backup finished.')
-        } else {
-            PythonInterop.toast('Error!', 'Settings backup failed.')
-        }
-    }
 
     const confirmTabReset = async () => {
         await tabMasterManager.invalidSettingsLoaded.confirmReset()
@@ -139,52 +80,6 @@ export const QuickAccessContent = ({}) => {
             <QamStyles />
             {!showResetTabs && (
                 <Focusable>
-                    <div style={{ margin: '5px', marginTop: '0px' }}>
-                        {t('MESSAGE_QAM_DESCRIPTION', 'Here you can add, re-order, or remove tabs from the library.')}
-                    </div>
-                    <Field childrenContainerWidth='max' className='no-sep'>
-                        <Focusable style={{ width: '100%', display: 'flex' }}>
-                            <Focusable className='add-tab-btn'>
-                                <DialogButton
-                                    disabled={!tabMasterManager.hasSettingsLoaded}
-                                    style={{
-                                        height: '40px',
-                                        width: '42px',
-                                        minWidth: 0,
-                                        padding: '10px 12px',
-                                        marginLeft: 'auto',
-                                        display: 'flex',
-                                        justifyContent: 'center',
-                                        alignItems: 'center',
-                                    }}
-                                    onOKActionDescription={t('LABEL_RESTORE_SETTINGS', 'Restore Settings')}
-                                    onClick={handleRestorePrompt}
-                                >
-                                    <FaArrowRightToBracket size='1em' rotate={90} />
-                                </DialogButton>
-                            </Focusable>
-                            <Focusable className='add-tab-btn' style={{ marginLeft: '10px' }}>
-                                <DialogButton
-                                    disabled={!tabMasterManager.hasSettingsLoaded}
-                                    style={{
-                                        height: '40px',
-                                        width: '42px',
-                                        minWidth: 0,
-                                        padding: '10px 12px',
-                                        marginLeft: 'auto',
-                                        display: 'flex',
-                                        justifyContent: 'center',
-                                        alignItems: 'center',
-                                        marginRight: '8px',
-                                    }}
-                                    onOKActionDescription={'Backup Settings'}
-                                    onClick={handleBackupPrompt}
-                                >
-                                    <FaArrowUpFromBracket size='1em' />
-                                </DialogButton>
-                            </Focusable>
-                        </Focusable>
-                    </Field>
                     {<TabsPanelSection isMicroSDeckInstalled={isMicroSDeckInstalled} />}
                     {hasSdTabs && !isMicroSDeckInstalled && microSDeckNoticeHidden && (
                         <Focusable onActivate={() => {}}>
@@ -207,17 +102,7 @@ export interface QuickAccessTitleViewProps {
     tabMasterManager: TabMasterManager
 }
 
-const buttonStyle = {
-    height: '28px',
-    width: '40px',
-    minWidth: 0,
-    padding: 0,
-    display: 'flex',
-    justifyContent: 'center',
-    alignItems: 'center',
-}
-
-export const QuickAccessTitleView = ({ title, tabMasterManager }: QuickAccessTitleViewProps) => {
+export const QuickAccessTitleView = ({ title }: QuickAccessTitleViewProps) => {
     return (
         <Focusable
             style={{
@@ -229,24 +114,6 @@ export const QuickAccessTitleView = ({ title, tabMasterManager }: QuickAccessTit
             className={quickAccessMenuClasses.Title}
         >
             <div style={{ marginRight: 'auto' }}>{title}</div>
-            <DialogButton
-                disabled={!tabMasterManager.hasSettingsLoaded}
-                onOKActionDescription={t('LABEL_MANAGE_TAB_PROFILES', 'Manage Tab Profiles')}
-                style={buttonStyle}
-                onClick={() => showContextMenu(<TabProfilesMenu tabMasterManager={tabMasterManager} />)}
-            >
-                <FaBookmark size='0.9em' />
-            </DialogButton>
-            <DialogButton
-                onOKActionDescription={t('LABEL_OPEN_SETTINGS', 'Open Settings')}
-                style={buttonStyle}
-                onClick={() => {
-                    Navigation.CloseSideMenus()
-                    Navigation.Navigate('/tab-master-custom-settings')
-                }}
-            >
-                <FaCog size='0.9em' />
-            </DialogButton>
         </Focusable>
     )
 }
