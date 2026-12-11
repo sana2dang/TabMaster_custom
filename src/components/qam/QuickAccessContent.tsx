@@ -10,14 +10,11 @@ import {
 } from '@decky/ui'
 import { useState } from 'react'
 
-import { FaBookmark, FaArrowUpFromBracket, FaArrowRightToBracket, FaFolderPlus, FaSlideshare } from 'react-icons/fa6'
-import { PiListPlusBold } from 'react-icons/pi'
+import { FaBookmark, FaArrowUpFromBracket, FaArrowRightToBracket } from 'react-icons/fa6'
 
 import { useTabMasterContext, CustomTabContainer, TabMasterManager } from '@state'
 
 import { QamStyles } from '../styles/QamStyles'
-import { showModalNewTab } from '../modals/EditTabModal'
-import { PresetMenu } from '../context-menus/PresetMenu'
 import { MicroSDeckInstallState, MicroSDeckInterop, microSDeckLibVersion, PythonInterop, LogController } from '@lib'
 import { MicroSDeckNotice } from './MicroSDeckNotice'
 import { TabProfilesMenu } from '../context-menus/TabProfileMenu'
@@ -25,7 +22,6 @@ import { GITHUB_URL, DISCORD_URL } from '../../constants'
 import { InvalidSettingsNotice } from './InvalidSettingsNotice'
 import { TabsPanelSection } from './TabsPanelSection'
 import { ErrorNotice } from './ErrorNotice'
-import { showModalSharedTabs } from '../modals/SharedTabsModal'
 import { trans_string as t } from '@utils'
 import { FaCog } from 'react-icons/fa'
 
@@ -161,70 +157,6 @@ export const QuickAccessContent = ({}) => {
                                         justifyContent: 'center',
                                         alignItems: 'center',
                                     }}
-                                    onClick={() => showModalNewTab(tabMasterManager)}
-                                    onOKActionDescription={t('LABEL_ADD_TAB', 'Add Tab')}
-                                >
-                                    <FaFolderPlus size='1em' />
-                                </DialogButton>
-                            </Focusable>
-                            <Focusable className='add-tab-btn' style={{ marginLeft: '10px' }}>
-                                <DialogButton
-                                    disabled={!tabMasterManager.hasSettingsLoaded}
-                                    style={{
-                                        height: '40px',
-                                        width: '42px',
-                                        minWidth: 0,
-                                        padding: '10px 12px',
-                                        marginLeft: 'auto',
-                                        display: 'flex',
-                                        justifyContent: 'center',
-                                        alignItems: 'center',
-                                    }}
-                                    onOKActionDescription={t('LABEL_ADD_QUICK_TAB', 'Add Quick Tab')}
-                                    onClick={() =>
-                                        showContextMenu(
-                                            <PresetMenu
-                                                tabMasterManager={tabMasterManager}
-                                                isMicroSDeckInstalled={isMicroSDeckInstalled}
-                                            />
-                                        )
-                                    }
-                                >
-                                    <PiListPlusBold size='1.4em' />
-                                </DialogButton>
-                            </Focusable>
-                            <Focusable className='add-tab-btn' style={{ marginLeft: '10px' }}>
-                                <DialogButton
-                                    disabled={!tabMasterManager.hasSettingsLoaded}
-                                    style={{
-                                        height: '40px',
-                                        width: '42px',
-                                        minWidth: 0,
-                                        padding: '10px 12px',
-                                        marginLeft: 'auto',
-                                        display: 'flex',
-                                        justifyContent: 'center',
-                                        alignItems: 'center',
-                                    }}
-                                    onOKActionDescription={t('LABEL_VIEW_SHARED_TABS', 'View Shared Tabs')}
-                                    onClick={() => showModalSharedTabs(tabMasterManager)}
-                                >
-                                    <FaSlideshare size='1.4em' />
-                                </DialogButton>
-                            </Focusable>
-                            <Focusable className='add-tab-btn' style={{ marginLeft: '10px' }}>
-                                <DialogButton
-                                    disabled={!tabMasterManager.hasSettingsLoaded}
-                                    style={{
-                                        height: '40px',
-                                        width: '42px',
-                                        minWidth: 0,
-                                        padding: '10px 12px',
-                                        marginLeft: 'auto',
-                                        display: 'flex',
-                                        justifyContent: 'center',
-                                        alignItems: 'center',
-                                    }}
                                     onOKActionDescription={t('LABEL_RESTORE_SETTINGS', 'Restore Settings')}
                                     onClick={handleRestorePrompt}
                                 >
@@ -310,7 +242,7 @@ export const QuickAccessTitleView = ({ title, tabMasterManager }: QuickAccessTit
                 style={buttonStyle}
                 onClick={() => {
                     Navigation.CloseSideMenus()
-                    Navigation.Navigate('/tab-master-settings')
+                    Navigation.Navigate('/tab-master-custom-settings')
                 }}
             >
                 <FaCog size='0.9em' />

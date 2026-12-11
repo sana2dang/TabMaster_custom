@@ -7,6 +7,7 @@ import { DestructiveModal } from '../generic/DestructiveModal'
 import { showAddCollectionModal } from '../modals/AddCollectionModal'
 import { trans_string as t } from '@utils'
 import { TabContainer } from '@types'
+import { requireTabPassword } from '../modals/TabPasswordModal'
 
 interface TabActionsContextMenuProps {
     tabContainer: TabContainer
@@ -18,7 +19,7 @@ interface TabActionsContextMenuProps {
  */
 export const TabActionsContextMenu = ({ tabContainer, tabMasterManager }: TabActionsContextMenuProps) => {
     const menuItems = [
-        <MenuItem onSelected={() => tabMasterManager.hideTab(tabContainer.id)}>{t('LABEL_HIDE_TAB', 'Hide')}</MenuItem>,
+        <MenuItem onSelected={() => requireTabPassword(() => tabMasterManager.hideTab(tabContainer.id))}>{t('LABEL_HIDE_TAB', 'Hide')}</MenuItem>,
     ]
 
     if (canEditDefaultTab(tabContainer)) {

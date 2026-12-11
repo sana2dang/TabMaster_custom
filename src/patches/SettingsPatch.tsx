@@ -3,6 +3,7 @@ import { ReactElement } from 'react'
 import { TabMasterManager } from '@state'
 import { LogController } from '@lib'
 import { addPatch, trans_string as t } from '@utils'
+import { requireTabPassword } from '../components/modals/TabPasswordModal'
 
 const findHome = (root: any) => {
     const filter = (node: any) => node?.type?.toString?.().includes('#HomeSettings_ShowingLess')
@@ -69,10 +70,12 @@ export const patchSettings = (tabMasterManager: TabMasterManager) => {
                                 showModal(
                                     <ConfirmModal
                                         strOKButtonText={t('LABEL_COLLECTIONS_UNHIDE_MANAGE', 'Unhide and Manage')}
-                                        onOK={() => {
-                                            tabMasterManager.showTab('Collections')
-                                            origOnClick()
-                                        }}
+                                        onOK={() =>
+                                            requireTabPassword(() => {
+                                                tabMasterManager.showTab('Collections')
+                                                origOnClick()
+                                            })
+                                        }
                                         bDestructiveWarning={true}
                                         strTitle={t(
                                             'TITLE_COLLECTIONS_HIDDEN',

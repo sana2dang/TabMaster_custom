@@ -5,6 +5,7 @@ import { TabActionsButton } from '../other/TabActions'
 import { useTabMasterContext } from '@state'
 import { TabListLabel } from '../other/TabListLabel'
 import { trans_string as t } from '@utils'
+import { requireTabPassword } from '../modals/TabPasswordModal'
 
 interface TabEntryInteractablesProps {
     entry: ReorderableEntry<TabIdEntryType>
@@ -50,7 +51,7 @@ export const TabsPanelSection = ({ isMicroSDeckInstalled }: TabsPanelSectionProp
                             label={
                                 <TabListLabel tabContainer={tabContainer} microSDeckDisabled={!isMicroSDeckInstalled} />
                             }
-                            onClick={() => tabMasterManager.showTab(tabContainer.id)}
+                            onClick={() => requireTabPassword(() => tabMasterManager.showTab(tabContainer.id))}
                             // @ts-ignore
                             onOKActionDescription={t('LABEL_UNHIDE_TAB', 'Unhide Tab')}
                         >

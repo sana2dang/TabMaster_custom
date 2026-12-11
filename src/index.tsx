@@ -50,7 +50,7 @@ export default definePlugin(() => {
         settingsPatch = patchSettings(tabMasterManager)
     })
 
-    routerHook.addRoute('/tab-master-settings', () => (
+    routerHook.addRoute('/tab-master-custom-settings', () => (
         <SettingsContextProvider>
             <TabMasterContextProvider tabMasterManager={tabMasterManager}>
                 <SettingsRouter />
@@ -58,9 +58,9 @@ export default definePlugin(() => {
         </SettingsContextProvider>
     ))
     return {
-        name: 'TabMaster',
+        name: 'TabMaster Custom',
         title: <></>,
-        titleView: <QuickAccessTitleView title='TabMaster' tabMasterManager={tabMasterManager} />,
+        titleView: <QuickAccessTitleView title='TabMaster Custom' tabMasterManager={tabMasterManager} />,
         content: (
             <SettingsContextProvider>
                 <TabMasterContextProvider tabMasterManager={tabMasterManager}>
@@ -72,7 +72,7 @@ export default definePlugin(() => {
         onDismount: () => {
             routerHook.removePatch('/library', libraryPatch)
             routerHook.removePatch('/settings', settingsPatch)
-            routerHook.removeRoute('/tab-master-settings')
+            routerHook.removeRoute('/tab-master-custom-settings')
 
             loginUnregisterer.unregister()
             PluginController.dismount()

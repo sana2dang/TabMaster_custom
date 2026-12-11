@@ -29,7 +29,7 @@ type Routes = {
  * The Settings Router for TabMaster.
  */
 export const SettingsRouter = () => {
-    const baseRoute = '/tab-master-settings'
+    const baseRoute = '/tab-master-custom-settings'
 
     const pages: (SidebarNavigationPage | 'separator')[] = useMemo(() => {
         const docPages: Routes = {}

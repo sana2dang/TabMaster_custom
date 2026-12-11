@@ -17,6 +17,41 @@ def error(txt):
 
 Initialized = False
 
+DEFAULT_TAB_PASSWORD = "deck"
+
+def get_config_path() -> str:
+  return os.path.join(os.environ["DECKY_PLUGIN_DIR"], "config.json")
+
+def ensure_config():
+  """
+  Creates config.json with the default password in the plugin folder if it does not exist.
+  """
+  path = get_config_path()
+  if os.path.exists(path):
+    return
+
+  try:
+    with open(path, 'w', encoding='utf-8') as config_file:
+      json.dump({ "password": DEFAULT_TAB_PASSWORD }, config_file, ensure_ascii=False, indent=2)
+    log(f"Created default config at {path}")
+  except Exception as e:
+    error(f"Failed to create config at {path}: {e}")
+
+def read_tab_password() -> str:
+  """
+  Reads the hide/show password from config.json on every call, so manual edits apply immediately.
+  """
+  try:
+    with open(get_config_path(), 'r', encoding='utf-8') as config_file:
+      password = json.load(config_file).get("password")
+      if isinstance(password, str):
+        return password
+      warn("config.json has no valid \"password\" string, using default password.")
+  except Exception as e:
+    warn(f"Failed to read config.json, using default password: {e}")
+
+  return DEFAULT_TAB_PASSWORD
+
 class Plugin:
   user_id: str = None
   users_dict: dict[str, dict] = None
@@ -32,6 +67,9 @@ class Plugin:
       warn(message)
     elif level == 2:
       error(message)
+
+  async def verify_tab_password(self, password: str) -> bool:
+    return password == read_tab_password()
 
   async def get_user_desktop(self) -> str:
     return os.environ["DECKY_USER_HOME"] + "/Desktop"
@@ -349,6 +387,7 @@ class Plugin:
 
     Plugin.settings = SettingsManager(name="settings", settings_directory=os.environ["DECKY_PLUGIN_SETTINGS_DIR"])
     await Plugin.read(self)
+    ensure_config()
 
     log("Initializing Tab Master.")
 

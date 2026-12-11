@@ -1,5 +1,5 @@
 {
-  "name": "tabmaster",
+  "name": "tabmaster-custom",
   "version": "3.1.1",
   "description": "Gives you full control over your Steam library! Support for customizing, adding, and hiding Library Tabs.",
   "type": "module",

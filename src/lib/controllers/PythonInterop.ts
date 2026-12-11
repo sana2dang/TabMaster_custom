@@ -15,6 +15,19 @@ export class PythonInterop {
     }
 
     /**
+     * Checks the password for hiding/showing tabs against the plugin's config.json.
+     * @param password The password the user entered.
+     * @returns True if the password matches.
+     */
+    static async verifyTabPassword(password: string): Promise<boolean | Error> {
+        try {
+            return await call<[password: string], boolean>('verify_tab_password', password)
+        } catch (e: any) {
+            return e
+        }
+    }
+
+    /**
      * Gets the user's desktop path.
      * @returns The path.
      */

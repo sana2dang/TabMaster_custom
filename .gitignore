@@ -47,3 +47,5 @@ yalc.lock
 dist
 
 translations.json
+# Local plugin zip output
+release/

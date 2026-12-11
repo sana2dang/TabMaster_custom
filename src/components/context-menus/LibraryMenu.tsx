@@ -1,7 +1,6 @@
 import {
     Menu,
     MenuItem,
-    showModal,
     Focusable,
     MenuGroup,
     ReorderableEntry,
@@ -10,19 +9,14 @@ import {
     gamepadContextMenuClasses,
 } from '@decky/ui'
 import { Fragment, useState } from 'react'
-import { TabMasterManager, TabMasterContextProvider, useTabMasterContext, CustomTabContainer } from '@state'
-import { showModalDuplicateTab, showModalEditTab, showModalNewTab } from '../modals/EditTabModal'
-import { canEditDefaultTab, showModalEditDefaultTab } from '../modals/EditDefaultTabModal'
+import { TabMasterManager, TabMasterContextProvider, useTabMasterContext } from '@state'
 import { LibraryMenuStyles } from '../styles/LibraryMenuStyles'
-import { DestructiveModal } from '../generic/DestructiveModal'
-import { PresetMenuItems } from './PresetMenu'
 import { TabListLabel } from '../other/TabListLabel'
 import { MicroSDeckInterop } from '@lib'
-import { TabProfilesSubMenu } from './TabProfileMenu'
 import { TabIdEntryType } from '../qam/QuickAccessContent'
-import { showAddCollectionModal } from '../modals/AddCollectionModal'
 import { trans_string as t } from '@utils'
 import { TabContainer } from '@types'
+import { requireTabPassword } from '../modals/TabPasswordModal'
 
 export interface LibraryMenuProps {
     closeMenu: () => void
@@ -66,26 +60,11 @@ interface LibraryMenuItemsProps extends Omit<LibraryMenuProps, 'tabMasterManager
  * The menu items for the library context menu (in a separate component to manage state correctly)
  */
 const LibraryMenuItems = ({ selectedTabId, closeMenu, isMicroSDeckInstalled }: LibraryMenuItemsProps) => {
-    const { tabsMap, visibleTabsList, hiddenTabsList, tabMasterManager } = useTabMasterContext()
+    const { visibleTabsList, hiddenTabsList, tabMasterManager } = useTabMasterContext()
     const tabTitle = tabMasterManager.getTabs().tabsMap.get(selectedTabId)?.title
-    const tabContainer = tabsMap.get(selectedTabId)
-    const isCustomTab = !!tabContainer?.filters
 
     return (
         <>
-            <MenuItem
-                //@ts-ignore
-                className={gamepadContextMenuClasses.Positive}
-                onOKActionDescription={t('LABEL_ADD_TAB', 'Add Tab')}
-                onClick={() => showModalNewTab(tabMasterManager)}
-            >
-                Add Tab
-            </MenuItem>
-            <MenuGroup label={t('LABEL_QUICK_TABS', 'Quick Tabs')}>
-                <PresetMenuItems tabMasterManager={tabMasterManager} isMicroSDeckInstalled={isMicroSDeckInstalled} />
-            </MenuGroup>
-            <div className={gamepadContextMenuClasses.ContextMenuSeparator} />
-            <TabProfilesSubMenu tabMasterManager={tabMasterManager} />
             <MenuGroup label={t('LABEL_REORDER_TABS', 'Reorder Tabs')}>
                 <Focusable
                     style={{ width: '240px', background: '#23262e', margin: '0' }}
@@ -121,83 +100,19 @@ const LibraryMenuItems = ({ selectedTabId, closeMenu, isMicroSDeckInstalled }: L
             {hiddenTabsList.length > 0 && (
                 <MenuGroup label={t('LABEL_UNHIDE_TABS', 'Unhide Tabs')} disabled={hiddenTabsList.length === 0}>
                     <HiddenItems
-                        onSelectTab={id => tabMasterManager.showTab(id)}
+                        onSelectTab={id => requireTabPassword(() => tabMasterManager.showTab(id))}
                         hiddenTabsList={hiddenTabsList}
                         isMicroSDeckInstalled={isMicroSDeckInstalled}
                     />
                 </MenuGroup>
             )}
             <div className={gamepadContextMenuClasses.ContextMenuSeparator} />
-            {isCustomTab && (
-                <MenuItem
-                    onOKActionDescription={`${t('LABEL_EDIT_TAB', 'Edit')} "${tabTitle}"`}
-                    onClick={() => showModalEditTab(tabContainer as CustomTabContainer, tabMasterManager)}
-                >
-                    {t('LABEL_EDIT_TAB', 'Edit')}
-                </MenuItem>
-            )}
-            {tabContainer && canEditDefaultTab(tabContainer) && (
-                <MenuItem
-                    onOKActionDescription={`${t('LABEL_EDIT_TAB', 'Edit')} "${tabTitle}"`}
-                    onClick={() => showModalEditDefaultTab(tabContainer, tabMasterManager)}
-                >
-                    {t('LABEL_EDIT_TAB', 'Edit')}
-                </MenuItem>
-            )}
-            {isCustomTab && (
-                <MenuItem
-                    onOKActionDescription={`${t('LABEL_DUPLICATE_TAB', 'Duplicate')} "${tabTitle}"`}
-                    onClick={() => showModalDuplicateTab(tabContainer as CustomTabContainer, tabMasterManager)}
-                >
-                    {t('LABEL_DUPLICATE_TAB', 'Duplicate')}
-                </MenuItem>
-            )}
-            {isCustomTab && (
-                <MenuItem
-                    onOKActionDescription={t('LABEL_TAB_SNAPSHOT_DESCRIPTION', 'Create a collection from this tab')}
-                    onClick={() => {
-                        const customTab = tabContainer as CustomTabContainer
-                        customTab.buildCollection()
-
-                        showAddCollectionModal(customTab.collection.allApps)
-                    }}
-                >
-                    {t('LABEL_SNAPSHOT_TAB', 'Snapshot')}
-                </MenuItem>
-            )}
             <MenuItem
-                onClick={() => tabMasterManager.hideTab(selectedTabId)}
+                onClick={() => requireTabPassword(() => tabMasterManager.hideTab(selectedTabId))}
                 onOKActionDescription={`${t('LABEL_HIDE_TAB', 'Hide')} "${tabTitle}"`}
             >
                 {t('LABEL_HIDE_TAB', 'Hide')}
             </MenuItem>
-            {isCustomTab && (
-                <MenuItem
-                    onOKActionDescription={`${t('LABEL_DELETE_TAB', 'Delete')} "${tabTitle}"`}
-                    //@ts-ignore
-                    className={gamepadContextMenuClasses.Destructive}
-                    onClick={() => {
-                        const closeModal = () => {}
-                        showModal(
-                            <DestructiveModal
-                                onOK={() => {
-                                    tabMasterManager.deleteTab(selectedTabId)
-                                    closeMenu()
-                                }}
-                                closeModal={closeModal}
-                                strTitle={t('TITLE_ALL_CAPS_WARNING', 'WARNING!')}
-                            >
-                                {t(
-                                    'MESSAGE_DELETE_CANT_BE_UNDONE',
-                                    "Are you sure you want to delete this Tab? This can't be undone."
-                                )}{' '}
-                            </DestructiveModal>
-                        )
-                    }}
-                >
-                    {t('LABEL_DELETE_TAB', 'Delete')}
-                </MenuItem>
-            )}
         </>
     )
 }
