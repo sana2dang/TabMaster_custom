@@ -752,8 +752,8 @@ export class TabMasterManager {
             if (!settings) {
                 PythonInterop.error(`Tabs were corrupted.`)
                 PythonInterop.toast(
-                    "TabMaster Settings Couldn't Load",
-                    'Tab settings did not follow the expected format and could not load'
+                    'TabMaster 설정을 불러오지 못했습니다',
+                    '탭 설정 형식이 올바르지 않아 불러오지 못했습니다'
                 )
                 this.invalidSettingsLoaded.isTrue = true
                 await this.invalidSettingsLoaded.waitForResetConfirmation

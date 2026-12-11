@@ -1,7 +1,6 @@
 import { Field, Focusable } from '@decky/ui'
 import { ReactNode } from 'react'
 import { FaCircleExclamation } from 'react-icons/fa6'
-import { trans_string as t } from '@utils'
 
 interface ErrorNoticeProps {
     onDismiss: () => void
@@ -17,11 +16,11 @@ export const ErrorNotice = ({ onDismiss, children }: ErrorNoticeProps) => {
                         <Focusable
                             onActivate={() => {}}
                             onSecondaryButton={onDismiss}
-                            onSecondaryActionDescription={t('LABEL_CLEAR_ERROR', 'Clear Error')}
+                            onSecondaryActionDescription={'오류 지우기'}
                         >
                             <h3>
                                 <FaCircleExclamation style={{ height: '.8em', marginRight: '5px' }} fill='red' />
-                                {t('MESSAGE_TABMASTER_ERROR', 'Tab Master encountered an error')}
+                                {'Tab Master에 오류가 발생했습니다'}
                             </h3>
                             {children}
                         </Focusable>

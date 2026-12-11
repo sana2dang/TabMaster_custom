@@ -1,6 +1,5 @@
 import { DialogButton } from '@decky/ui'
 import { TabMasterManager } from '@state'
-import { trans_string as t } from '@utils'
 import { TabContainer } from '@types'
 import { requireTabPassword } from '../modals/TabPasswordModal'
 
@@ -29,9 +28,9 @@ export const TabActionsButton = ({ tabContainer, tabMasterManager }: TabActionBu
             }}
             onClick={onClick}
             onOKButton={onClick}
-            onOKActionDescription={t('LABEL_HIDE_TAB', 'Hide')}
+            onOKActionDescription={'숨기기'}
         >
-            {t('LABEL_HIDE_TAB', 'Hide')}
+            {'숨기기'}
         </DialogButton>
     )
 }

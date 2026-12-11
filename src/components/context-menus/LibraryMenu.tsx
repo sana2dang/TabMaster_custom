@@ -14,7 +14,6 @@ import { LibraryMenuStyles } from '../styles/LibraryMenuStyles'
 import { TabListLabel } from '../other/TabListLabel'
 import { MicroSDeckInterop } from '@lib'
 import { TabIdEntryType } from '../qam/QuickAccessContent'
-import { trans_string as t } from '@utils'
 import { TabContainer } from '@types'
 import { requireTabPassword } from '../modals/TabPasswordModal'
 
@@ -35,7 +34,7 @@ export const LibraryMenu = ({ closeMenu, selectedTabId, tabMasterManager }: Libr
             //@ts-ignore
             label={
                 <div>
-                    <h3 style={{ margin: 0 }}>Tab Master</h3>
+                    <h3 style={{ margin: 0 }}>탭 마스터</h3>
                     <small>{tabMasterManager.getTabs().tabsMap.get(selectedTabId)?.title}</small>
                 </div>
             }
@@ -65,7 +64,7 @@ const LibraryMenuItems = ({ selectedTabId, closeMenu, isMicroSDeckInstalled }: L
 
     return (
         <>
-            <MenuGroup label={t('LABEL_REORDER_TABS', 'Reorder Tabs')}>
+            <MenuGroup label={'탭 순서 변경'}>
                 <Focusable
                     style={{ width: '240px', background: '#23262e', margin: '0' }}
                     className='tab-master-library-menu-reorderable-group'
@@ -98,7 +97,7 @@ const LibraryMenuItems = ({ selectedTabId, closeMenu, isMicroSDeckInstalled }: L
                 </Focusable>
             </MenuGroup>
             {hiddenTabsList.length > 0 && (
-                <MenuGroup label={t('LABEL_UNHIDE_TABS', 'Unhide Tabs')} disabled={hiddenTabsList.length === 0}>
+                <MenuGroup label={'숨긴 탭 다시 보이기'} disabled={hiddenTabsList.length === 0}>
                     <HiddenItems
                         onSelectTab={id => requireTabPassword(() => tabMasterManager.showTab(id))}
                         hiddenTabsList={hiddenTabsList}
@@ -109,9 +108,9 @@ const LibraryMenuItems = ({ selectedTabId, closeMenu, isMicroSDeckInstalled }: L
             <div className={gamepadContextMenuClasses.ContextMenuSeparator} />
             <MenuItem
                 onClick={() => requireTabPassword(() => tabMasterManager.hideTab(selectedTabId))}
-                onOKActionDescription={`${t('LABEL_HIDE_TAB', 'Hide')} "${tabTitle}"`}
+                onOKActionDescription={`"${tabTitle}" 숨기기`}
             >
-                {t('LABEL_HIDE_TAB', 'Hide')}
+                숨기기
             </MenuItem>
         </>
     )
@@ -132,7 +131,7 @@ const HiddenItems = ({ hiddenTabsList, isMicroSDeckInstalled, onSelectTab }: Hid
         <>
             {hiddenTabsList.map(tabContainer => (
                 <MenuItemNoClose
-                    onOKActionDescription={t('LABEL_TAB_UNHIDE', 'Unhide')}
+                    onOKActionDescription={'다시 보이기'}
                     onClick={() => {
                         onSelectTab(tabContainer.id)
                         setRefresh(refresh => !refresh)

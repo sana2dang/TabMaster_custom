@@ -309,7 +309,7 @@ export class PythonInterop {
         //* Verify the config
         if (!validateTabStructure(tabs)) {
             PythonInterop.error(`Tabs were corrupted when trying to set.`)
-            PythonInterop.toast('Error', 'Config corrupted, please restart.')
+            PythonInterop.toast('오류', '설정이 손상되었습니다. 다시 시작해 주세요.')
             return
         }
 

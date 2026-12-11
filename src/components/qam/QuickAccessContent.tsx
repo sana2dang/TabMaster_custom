@@ -10,7 +10,6 @@ import { GITHUB_URL, DISCORD_URL } from '../../constants'
 import { InvalidSettingsNotice } from './InvalidSettingsNotice'
 import { TabsPanelSection } from './TabsPanelSection'
 import { ErrorNotice } from './ErrorNotice'
-import { trans_string as t } from '@utils'
 
 export type TabIdEntryType = {
     id: string
@@ -36,15 +35,15 @@ export const QuickAccessContent = ({}) => {
 
     const support = (
         <div style={{ wordWrap: 'break-word' }}>
-            {t('MESSAGE_SUPPORT_REACHOUT', 'Please reach out to')}
+            {'문의는'}
             <br />
             <a href={GITHUB_URL}>{GITHUB_URL}</a>
             <br />
-            {t('MESSAGE_SUPPORT_OR', 'or')}
+            {'또는'}
             <br />
             <a href={DISCORD_URL}>{DISCORD_URL}</a>
             <br />
-            {t('MESSAGE_SUPPORT_END', 'for support.')}
+            {'로 해 주세요.'}
         </div>
     )
 
@@ -71,7 +70,7 @@ export const QuickAccessContent = ({}) => {
                                     setMicroSDeckNoticeHidden(true)
                                 }}
                             >
-                                {t('LABEL_HIDE_NOTICE', 'Hide Notice')}
+                                {'안내 숨기기'}
                             </DialogButton>
                         </div>
                     </Field>

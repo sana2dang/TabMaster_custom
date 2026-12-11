@@ -4,7 +4,6 @@ import { TabIdEntryType } from './QuickAccessContent'
 import { TabActionsButton } from '../other/TabActions'
 import { useTabMasterContext } from '@state'
 import { TabListLabel } from '../other/TabListLabel'
-import { trans_string as t } from '@utils'
 import { requireTabPassword } from '../modals/TabPasswordModal'
 
 interface TabEntryInteractablesProps {
@@ -33,7 +32,7 @@ export const TabsPanelSection = ({ isMicroSDeckInstalled }: TabsPanelSectionProp
 
     return tabMasterManager.hasSettingsLoaded ? (
         <>
-            <PanelSection title={t('TITLE_TABS', 'Tabs')}>
+            <PanelSection title={'탭'}>
                 <div className='seperator' />
                 <ReorderableList<TabIdEntryType>
                     entries={entries}
@@ -43,7 +42,7 @@ export const TabsPanelSection = ({ isMicroSDeckInstalled }: TabsPanelSectionProp
                     }}
                 />
             </PanelSection>
-            <PanelSection title={t('TITLE_HIDDEN_TABS', 'Hidden Tabs')}>
+            <PanelSection title={'숨긴 탭'}>
                 <div className='seperator'></div>
                 {hiddenTabsList.map(tabContainer => (
                     <div className='hidden-tab-btn'>
@@ -53,9 +52,9 @@ export const TabsPanelSection = ({ isMicroSDeckInstalled }: TabsPanelSectionProp
                             }
                             onClick={() => requireTabPassword(() => tabMasterManager.showTab(tabContainer.id))}
                             // @ts-ignore
-                            onOKActionDescription={t('LABEL_UNHIDE_TAB', 'Unhide Tab')}
+                            onOKActionDescription={'탭 다시 보이기'}
                         >
-                            {t('MESSAGE_SHOW_TAB', 'Show')}
+                            {'보이기'}
                         </ButtonItem>
                     </div>
                 ))}

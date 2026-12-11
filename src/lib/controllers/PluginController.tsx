@@ -69,7 +69,7 @@ export class PluginController {
                     await PluginController.init()
                     onMount()
                 } else {
-                    PythonInterop.toast('Error', 'Failed to initialize, try restarting.')
+                    PythonInterop.toast('오류', '초기화에 실패했습니다. 다시 시작해 주세요.')
                 }
             },
             async username => {

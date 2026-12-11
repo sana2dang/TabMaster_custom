@@ -69,7 +69,7 @@ export const patchSettings = (tabMasterManager: TabMasterManager) => {
                             if (tabMasterManager.getTabs().tabsMap.get('Collections')!.position === -1) {
                                 showModal(
                                     <ConfirmModal
-                                        strOKButtonText={t('LABEL_COLLECTIONS_UNHIDE_MANAGE', 'Unhide and Manage')}
+                                        strOKButtonText={'다시 보이고 관리하기'}
                                         onOK={() =>
                                             requireTabPassword(() => {
                                                 tabMasterManager.showTab('Collections')
@@ -77,15 +77,9 @@ export const patchSettings = (tabMasterManager: TabMasterManager) => {
                                             })
                                         }
                                         bDestructiveWarning={true}
-                                        strTitle={t(
-                                            'TITLE_COLLECTIONS_HIDDEN',
-                                            'Collections Tab is hidden by Tab Master!'
-                                        )}
+                                        strTitle={'Tab Master가 컬렉션 탭을 숨겨 두었습니다!'}
                                     >
-                                        {t(
-                                            'MESSAGE_COLLECTIONS_UNHIDE',
-                                            'In order to manage hidden apps, Tab Master must unhide your Collections tab.'
-                                        )}
+                                        {'숨긴 앱을 관리하려면 컬렉션 탭을 다시 보이게 해야 합니다.'}
                                     </ConfirmModal>
                                 )
                             } else {

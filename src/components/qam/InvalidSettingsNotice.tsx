@@ -1,7 +1,6 @@
 import { DialogButton, Field, showModal } from '@decky/ui'
 import { FaCircleExclamation } from 'react-icons/fa6'
 import { DestructiveModal } from '../generic/DestructiveModal'
-import { trans_string as t } from '@utils'
 import { ReactNode } from 'react'
 
 interface InvalidSettingsAlertProps {
@@ -10,15 +9,12 @@ interface InvalidSettingsAlertProps {
 }
 
 export const InvalidSettingsNotice = ({ onOk, children }: InvalidSettingsAlertProps) => {
-    const confMsg = t('MESSAGE_RESET', 'Reset')
+    const confMsg = '초기화'
 
     const onConfirm = () => {
         showModal(
-            <DestructiveModal onOK={onOk} strTitle={t('TITLE_RESET_TABS', 'Reset Tabs')}>
-                {t(
-                    'MESSAGE_RESET_TABS_WARNING',
-                    'Are you sure you want to reset tabs? A backup will be created in ~/homebrew/settings/TabMaster.'
-                )}
+            <DestructiveModal onOK={onOk} strTitle={'탭 초기화'}>
+                {'탭을 초기화할까요? ~/homebrew/settings/TabMaster 에 백업이 만들어집니다.'}
             </DestructiveModal>
         )
     }
@@ -30,13 +26,10 @@ export const InvalidSettingsNotice = ({ onOk, children }: InvalidSettingsAlertPr
                     <div style={{ margin: '8px', fontSize: '12px' }}>
                         <h3>
                             <FaCircleExclamation style={{ height: '.8em', marginRight: '5px' }} fill='red' />
-                            {t('TITLE_CANT_LOAD_SETTINGS', 'Cannot Load Settings')}
+                            {'설정을 불러올 수 없습니다'}
                         </h3>
                         <div>
-                            {t(
-                                'MESSAGE_LOAD_SETTINGS_ERROR',
-                                'The settings file does not adhere to the expected structure and could not be loaded. This could be due to various reasons such as a change in Steam or a bug in TabMaster. In order to continue the issue must be corrected. Alternatively you can reset the tab settings to default. This will erase all settings, but a copy of the current settings will automatically be saved as a backup. A future TabMaster update may be able to correct the issue, however manually restoring the backup will still be necessary.'
-                            )}
+                            {'설정 파일이 예상한 형식이 아니어서 불러오지 못했습니다. Steam 변경이나 TabMaster 버그 등 여러 원인이 있을 수 있습니다. 계속하려면 문제를 해결해야 합니다. 또는 탭 설정을 기본값으로 초기화할 수 있습니다. 초기화하면 모든 설정이 지워지지만, 현재 설정은 자동으로 백업됩니다. 이후 업데이트로 문제가 해결되더라도 백업은 직접 복원해야 합니다.'}
                         </div>
                         {children}
                         <div style={{ display: 'flex', flexDirection: 'column' }}>

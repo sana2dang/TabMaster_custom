@@ -18,18 +18,18 @@ const TabPasswordModal = ({ onVerified, closeModal }: TabPasswordModalProps) => 
         const result = await PythonInterop.verifyTabPassword(password)
 
         if (result instanceof Error) {
-            PythonInterop.toast('Error', 'Failed to check password.')
+            PythonInterop.toast('오류', '비밀번호를 확인하지 못했습니다.')
         } else if (result) {
             onVerified()
         } else {
-            PythonInterop.toast('Wrong password', 'The tab was not changed.')
+            PythonInterop.toast('비밀번호가 틀렸습니다', '탭이 변경되지 않았습니다.')
         }
     }
 
     return (
         <ConfirmModal
-            strTitle='Password Required'
-            strOKButtonText='OK'
+            strTitle='비밀번호 입력'
+            strOKButtonText='확인'
             onOK={submit}
             onCancel={() => closeModal?.()}
         >
@@ -39,7 +39,7 @@ const TabPasswordModal = ({ onVerified, closeModal }: TabPasswordModalProps) => 
                         // @ts-ignore
                         bIsPassword={true}
                         value={password}
-                        placeholder='Enter password'
+                        placeholder='비밀번호를 입력하세요'
                         onChange={e => setPassword(e?.target.value)}
                     />
                 }

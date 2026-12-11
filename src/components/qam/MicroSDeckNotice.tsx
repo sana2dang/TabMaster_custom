@@ -1,6 +1,5 @@
 import { CSSProperties } from 'react'
 import { MicroSDeckInstallState } from '@lib'
-import { trans_string as t } from '@utils'
 
 interface MicroSDeckNoticeProps {
     intallState: MicroSDeckInstallState
@@ -16,42 +15,21 @@ export const MicroSDeckNotice = ({ intallState, pluginVersion, libVersion, style
     switch (intallState) {
         case MicroSDeckInstallState.VERSION_TOO_LOW:
         case MicroSDeckInstallState.VERSION_TOO_HIGH:
-            problem = t(
-                'MESSAGE_MICROSDECK_PROBLEM_VERSION_MISSMATCH',
-                'You have some tabs that rely on the MicroSDeck plugin, but a version mismatch was detected. TabMaster expects version {libVersion}, but version {pluginVersion} is installed.'
-            )
+            problem = 'MicroSDeck 플러그인이 필요한 탭이 있지만 버전이 맞지 않습니다. TabMaster는 {libVersion} 버전이 필요하지만 {pluginVersion} 버전이 설치되어 있습니다.'
                 .replace('{libVersion}', libVersion)
                 .replace('{pluginVersion}', pluginVersion)
             recommendation =
                 intallState === MicroSDeckInstallState.VERSION_TOO_LOW
-                    ? t(
-                          'MESSAGE_MICROSDECK_RECOMMENDATION_VERSION_TOO_LOW',
-                          'Please update MicroSDeck to specified version.'
-                      )
-                    : t(
-                          'MESSAGE_MICROSDECK_RECOMMENDATION_VERSION_TOO_HIGH',
-                          'Please update TabMaster if available or install specified version of MicroSDeck.'
-                      )
+                    ? 'MicroSDeck을 안내된 버전으로 업데이트해 주세요.'
+                    : '가능하면 TabMaster를 업데이트하거나, 안내된 버전의 MicroSDeck을 설치해 주세요.'
             break
         case MicroSDeckInstallState.VERSION_UNKOWN:
-            problem = t(
-                'MESSAGE_MICROSDECK_PROBLEM_VERSION_UNKOWN',
-                "You have some tabs that rely on the MicroSDeck plugin, but TabMaster couldn't correctly determine which version it expects or which version is installed."
-            )
-            recommendation = t(
-                'MESSAGE_MICROSDECK_RECOMMENDATION_VERSION_UNKOWN',
-                'Please try updating TabMaster or MicroSDeck.'
-            )
+            problem = 'MicroSDeck 플러그인이 필요한 탭이 있지만, 필요한 버전이나 설치된 버전을 확인하지 못했습니다.'
+            recommendation = 'TabMaster 또는 MicroSDeck을 업데이트해 보세요.'
             break
         case MicroSDeckInstallState.NOT_INSTALLED:
-            problem = t(
-                'MESSAGE_MICROSDECK_PROBLEM_NOT_INSTALLED',
-                'You have some tabs that rely on the MicroSDeck plugin, but it is not installed.'
-            )
-            recommendation = t(
-                'MESSAGE_MICROSDECK_RECOMMENDATION_NOT_INSTALLED',
-                'Please install MicroSDeck for these tabs to work.'
-            )
+            problem = 'MicroSDeck 플러그인이 필요한 탭이 있지만 설치되어 있지 않습니다.'
+            recommendation = '이 탭을 사용하려면 MicroSDeck을 설치해 주세요.'
     }
 
     return (
@@ -59,10 +37,7 @@ export const MicroSDeckNotice = ({ intallState, pluginVersion, libVersion, style
             <div>{problem}</div>
             <div>{recommendation}</div>
             <div>
-                {t(
-                    'MESSAGE_MICROSDECK_NOTICE_CONCLUSION',
-                    'Until then, these tabs will not be displayed in the library.'
-                )}
+                {'그때까지 이 탭들은 라이브러리에 표시되지 않습니다.'}
             </div>
         </div>
     )

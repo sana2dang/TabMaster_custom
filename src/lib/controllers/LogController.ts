@@ -83,7 +83,7 @@ export class LogController {
             PythonInterop.error(msg)
             LogController.error(...args)
             if (!LogController.errorCounts[msg]) LogController.errorCounts[msg] = 0
-            if (LogController.errorCounts[msg] <= errorToastLimit) PythonInterop.toast('TAB MASTER ERROR', msg)
+            if (LogController.errorCounts[msg] <= errorToastLimit) PythonInterop.toast('TAB MASTER 오류', msg)
             LogController.errorCounts[msg]++
             LogController.errorFlag = true
         },
