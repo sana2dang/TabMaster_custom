@@ -83,6 +83,8 @@ npx -y pnpm@10 build
 
 원본 [TabMaster](https://github.com/Tormak9970/TabMaster)는 Travis Lane (Tormak)와 Jessebofill이 만들었습니다. 이 포크는 원본 코드를 바탕으로 기능을 줄이고 비밀번호 보호를 추가한 것입니다.
 
+**수정 고지:** 이 프로그램은 원본 TabMaster v3.1.1을 2026-12-11부터 sana2dang이 수정한 버전입니다. 변경 내역은 이 저장소의 커밋 기록에서 확인할 수 있습니다.
+
 # Licensing
 
 - This program is licensed under the [GNU General Public License Version 3](https://www.gnu.org/licenses/#GPL) and [BSD 3-Clause License](https://opensource.org/license/bsd-3-clause/) <br/>
