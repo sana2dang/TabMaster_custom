@@ -1,6 +1,7 @@
 import {
     Menu,
     MenuItem,
+    showModal,
     Focusable,
     MenuGroup,
     ReorderableEntry,
@@ -16,6 +17,9 @@ import { MicroSDeckInterop } from '@lib'
 import { TabIdEntryType } from '../qam/QuickAccessContent'
 import { TabContainer } from '@types'
 import { requireTabPassword } from '../modals/TabPasswordModal'
+import { showModalNewTab } from '../modals/EditTabModal'
+import { DestructiveModal } from '../generic/DestructiveModal'
+import { PresetMenuItems } from './PresetMenu'
 
 export interface LibraryMenuProps {
     closeMenu: () => void
@@ -59,11 +63,24 @@ interface LibraryMenuItemsProps extends Omit<LibraryMenuProps, 'tabMasterManager
  * The menu items for the library context menu (in a separate component to manage state correctly)
  */
 const LibraryMenuItems = ({ selectedTabId, closeMenu, isMicroSDeckInstalled }: LibraryMenuItemsProps) => {
-    const { visibleTabsList, hiddenTabsList, tabMasterManager } = useTabMasterContext()
+    const { tabsMap, visibleTabsList, hiddenTabsList, tabMasterManager } = useTabMasterContext()
     const tabTitle = tabMasterManager.getTabs().tabsMap.get(selectedTabId)?.title
+    const isCustomTab = !!tabsMap.get(selectedTabId)?.filters
 
     return (
         <>
+            <MenuItem
+                //@ts-ignore
+                className={gamepadContextMenuClasses.Positive}
+                onOKActionDescription='탭 추가'
+                onClick={() => requireTabPassword(() => showModalNewTab(tabMasterManager))}
+            >
+                탭 추가
+            </MenuItem>
+            <MenuGroup label='빠른 탭'>
+                <PresetMenuItems tabMasterManager={tabMasterManager} isMicroSDeckInstalled={isMicroSDeckInstalled} />
+            </MenuGroup>
+            <div className={gamepadContextMenuClasses.ContextMenuSeparator} />
             <MenuGroup label={'탭 순서 변경'}>
                 <Focusable
                     style={{ width: '240px', background: '#23262e', margin: '0' }}
@@ -112,6 +129,26 @@ const LibraryMenuItems = ({ selectedTabId, closeMenu, isMicroSDeckInstalled }: L
             >
                 숨기기
             </MenuItem>
+            {isCustomTab && (
+                <MenuItem
+                    onOKActionDescription={`"${tabTitle}" 삭제`}
+                    //@ts-ignore
+                    className={gamepadContextMenuClasses.Destructive}
+                    onClick={() => {
+                        showModal(
+                            <DestructiveModal
+                                onOK={() => requireTabPassword(() => tabMasterManager.deleteTab(selectedTabId))}
+                                closeModal={() => {}}
+                                strTitle='경고!'
+                            >
+                                이 탭을 삭제할까요? 삭제하면 되돌릴 수 없습니다.
+                            </DestructiveModal>
+                        )
+                    }}
+                >
+                    삭제
+                </MenuItem>
+            )}
         </>
     )
 }

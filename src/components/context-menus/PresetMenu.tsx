@@ -5,6 +5,7 @@ import { TabMasterManager } from '@state'
 import { compatCategoryToLabel, steamOSCompatCategoryToLabel } from '../filters/Filters'
 import { trans_string as t, getAppCategoryLabels } from '@utils'
 import { SteamPlatform } from '@types'
+import { requireTabPassword } from '../modals/TabPasswordModal'
 
 interface PresetMenuProps {
     tabMasterManager: TabMasterManager
@@ -13,7 +14,7 @@ interface PresetMenuProps {
 
 export const PresetMenu = ({ tabMasterManager, isMicroSDeckInstalled }: PresetMenuProps) => {
     return (
-        <Menu label={t('LABEL_QUICK_TABS', 'Quick Tabs')}>
+        <Menu label={'빠른 탭'}>
             <PresetMenuItems tabMasterManager={tabMasterManager} isMicroSDeckInstalled={isMicroSDeckInstalled} />
         </Menu>
     )
@@ -23,8 +24,11 @@ interface PresetMenuItemsProps extends PresetMenuProps {}
 
 export const PresetMenuItems = ({ tabMasterManager, isMicroSDeckInstalled }: PresetMenuItemsProps) => {
     function getActionDescription(name: string) {
-        return { onOKActionDescription: `${t('LABEL_CREATE_TAB', 'Create Tab')} "${name}"` }
+        return { onOKActionDescription: `"${name}" 탭 만들기` }
     }
+
+    const createPresetTab: TabMasterManager['createPresetTab'] = (...args) =>
+        requireTabPassword(() => tabMasterManager.createPresetTab(...args))
 
     return (
         <>
@@ -32,7 +36,7 @@ export const PresetMenuItems = ({ tabMasterManager, isMicroSDeckInstalled }: Pre
                 switch (presetName) {
                     case 'collection':
                         return (
-                            <MenuGroup label={t('LABEL_COLLECTION', 'Collection')}>
+                            <MenuGroup label={'컬렉션'}>
                                 {collectionStore.userCollections
                                     .concat([
                                         { displayName: t('GameList_Category_Hidden', 'Hidden', true), id: 'hidden' },
@@ -40,7 +44,7 @@ export const PresetMenuItems = ({ tabMasterManager, isMicroSDeckInstalled }: Pre
                                     .map(({ displayName, id }: { displayName: string; id: string }) => (
                                         <MenuItem
                                             onClick={() =>
-                                                tabMasterManager.createPresetTab(
+                                                createPresetTab(
                                                     presetName,
                                                     displayName,
                                                     id,
@@ -56,14 +60,14 @@ export const PresetMenuItems = ({ tabMasterManager, isMicroSDeckInstalled }: Pre
                         )
                     case 'installation':
                         return (
-                            <MenuGroup label='Installation'>
+                            <MenuGroup label='설치 상태'>
                                 {[
                                     t('LibraryTab_Installed', 'Installed', true),
-                                    t('LABEL_NOT_INSTALLED', 'Not Installed'),
+                                    '미설치',
                                 ].map(tabName => (
                                     <MenuItem
                                         onClick={() =>
-                                            tabMasterManager.createPresetTab(
+                                            createPresetTab(
                                                 presetName,
                                                 tabName,
                                                 tabName === t('LibraryTab_Installed', 'Installed', true)
@@ -78,12 +82,12 @@ export const PresetMenuItems = ({ tabMasterManager, isMicroSDeckInstalled }: Pre
                         )
                     case 'deck compatibility':
                         return (
-                            <MenuGroup label={t('LABEL_DECK_COMPATIBILITY', 'Deck Compatibility')}>
+                            <MenuGroup label={'Deck 호환성'}>
                                 {[0, 1, 2, 3].map(level => {
                                     const tabName = compatCategoryToLabel(level)
                                     return (
                                         <MenuItem
-                                            onClick={() => tabMasterManager.createPresetTab(presetName, tabName, level)}
+                                            onClick={() => createPresetTab(presetName, tabName, level)}
                                             {...getActionDescription(tabName)}
                                         >
                                             {tabName}
@@ -94,12 +98,12 @@ export const PresetMenuItems = ({ tabMasterManager, isMicroSDeckInstalled }: Pre
                         )
                     case 'steamos compatibility':
                         return (
-                            <MenuGroup label={t('LABEL_MACHINE_COMPAT_FILTER', 'SteamOS Compatibility')}>
+                            <MenuGroup label={'SteamOS 호환성'}>
                                 {[0, 1, 2].map(level => {
                                     const tabName = steamOSCompatCategoryToLabel(level)
                                     return (
                                         <MenuItem
-                                            onClick={() => tabMasterManager.createPresetTab(presetName, tabName, level)}
+                                            onClick={() => createPresetTab(presetName, tabName, level)}
                                             {...getActionDescription(tabName)}
                                         >
                                             {tabName}
@@ -110,14 +114,14 @@ export const PresetMenuItems = ({ tabMasterManager, isMicroSDeckInstalled }: Pre
                         )
                     case 'platform':
                         return (
-                            <MenuGroup label='Platform'>
+                            <MenuGroup label='플랫폼'>
                                 {(['steam', 'nonSteam'] as SteamPlatform[]).map(platform => {
                                     const tabName =
                                         platform === 'nonSteam' ? t('LibraryTab_NonSteam', 'Non-Steam', true) : 'Steam'
                                     return (
                                         <MenuItem
                                             onClick={() =>
-                                                tabMasterManager.createPresetTab(presetName, tabName, platform)
+                                                createPresetTab(presetName, tabName, platform)
                                             }
                                             {...getActionDescription(tabName)}
                                         >
@@ -130,27 +134,27 @@ export const PresetMenuItems = ({ tabMasterManager, isMicroSDeckInstalled }: Pre
                     case 'micro sd card':
                         return (
                             <MenuGroup
-                                label={t('LABEL_MICROSD_CARD', 'Micro SD Card')}
+                                label={'MicroSD 카드'}
                                 disabled={!isMicroSDeckInstalled}
                             >
                                 <MenuItem
                                     onClick={() =>
-                                        tabMasterManager.createPresetTab(
+                                        createPresetTab(
                                             presetName,
-                                            t('LABEL_PRESET_TITLE_INSERTED_CARD', 'Inserted Card')
+                                            '삽입된 카드'
                                         )
                                     }
-                                    {...getActionDescription(t('LABEL_INSERTED_CARD', 'Inserted Card'))}
+                                    {...getActionDescription('삽입된 카드')}
                                 >
-                                    {t('LABEL_INSERTED_CARD', 'Inserted Card')}
+                                    {'삽입된 카드'}
                                 </MenuItem>
-                                <MenuGroup label={t('LABEL_SPECIFIC_CARD', 'Specific Card')}>
+                                <MenuGroup label={'특정 카드'}>
                                     {window.MicroSDeck?.CardsAndGames.map(([card]) => {
                                         const tabName = card.name || card.uid
                                         return (
                                             <MenuItem
                                                 onClick={() =>
-                                                    tabMasterManager.createPresetTab(presetName, tabName, card.uid)
+                                                    createPresetTab(presetName, tabName, card.uid)
                                                 }
                                                 {...getActionDescription(tabName)}
                                             >
@@ -165,7 +169,7 @@ export const PresetMenuItems = ({ tabMasterManager, isMicroSDeckInstalled }: Pre
                         const tabName = getAppCategoryLabels(presetName as 'soundtracks' | 'software')
                         return (
                             <MenuItem
-                                onClick={() => tabMasterManager.createPresetTab(presetName, tabName)}
+                                onClick={() => createPresetTab(presetName, tabName)}
                                 {...getActionDescription(tabName)}
                             >
                                 {tabName}
