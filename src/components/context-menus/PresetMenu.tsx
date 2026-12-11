@@ -165,6 +165,15 @@ export const PresetMenuItems = ({ tabMasterManager, isMicroSDeckInstalled }: Pre
                                 </MenuGroup>
                             </MenuGroup>
                         )
+                    case 'all games':
+                        return (
+                            <MenuItem
+                                onClick={() => createPresetTab(presetName, '모든 게임')}
+                                {...getActionDescription('모든 게임')}
+                            >
+                                모든 게임
+                            </MenuItem>
+                        )
                     default:
                         const tabName = getAppCategoryLabels(presetName as 'soundtracks' | 'software')
                         return (

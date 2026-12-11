@@ -10,14 +10,15 @@ import {
     gamepadContextMenuClasses,
 } from '@decky/ui'
 import { Fragment, useState } from 'react'
-import { TabMasterManager, TabMasterContextProvider, useTabMasterContext } from '@state'
+import { TabMasterManager, TabMasterContextProvider, useTabMasterContext, CustomTabContainer } from '@state'
 import { LibraryMenuStyles } from '../styles/LibraryMenuStyles'
 import { TabListLabel } from '../other/TabListLabel'
 import { MicroSDeckInterop } from '@lib'
 import { TabIdEntryType } from '../qam/QuickAccessContent'
 import { TabContainer } from '@types'
 import { requireTabPassword } from '../modals/TabPasswordModal'
-import { showModalNewTab } from '../modals/EditTabModal'
+import { showModalEditTab, showModalNewTab } from '../modals/EditTabModal'
+import { canEditDefaultTab, showModalEditDefaultTab } from '../modals/EditDefaultTabModal'
 import { DestructiveModal } from '../generic/DestructiveModal'
 import { PresetMenuItems } from './PresetMenu'
 
@@ -65,7 +66,8 @@ interface LibraryMenuItemsProps extends Omit<LibraryMenuProps, 'tabMasterManager
 const LibraryMenuItems = ({ selectedTabId, closeMenu, isMicroSDeckInstalled }: LibraryMenuItemsProps) => {
     const { tabsMap, visibleTabsList, hiddenTabsList, tabMasterManager } = useTabMasterContext()
     const tabTitle = tabMasterManager.getTabs().tabsMap.get(selectedTabId)?.title
-    const isCustomTab = !!tabsMap.get(selectedTabId)?.filters
+    const tabContainer = tabsMap.get(selectedTabId)
+    const isCustomTab = !!tabContainer?.filters
 
     return (
         <>
@@ -123,6 +125,26 @@ const LibraryMenuItems = ({ selectedTabId, closeMenu, isMicroSDeckInstalled }: L
                 </MenuGroup>
             )}
             <div className={gamepadContextMenuClasses.ContextMenuSeparator} />
+            {isCustomTab && (
+                <MenuItem
+                    onOKActionDescription={`"${tabTitle}" 편집`}
+                    onClick={() =>
+                        requireTabPassword(() =>
+                            showModalEditTab(tabContainer as CustomTabContainer, tabMasterManager)
+                        )
+                    }
+                >
+                    편집
+                </MenuItem>
+            )}
+            {tabContainer && canEditDefaultTab(tabContainer) && (
+                <MenuItem
+                    onOKActionDescription={`"${tabTitle}" 편집`}
+                    onClick={() => requireTabPassword(() => showModalEditDefaultTab(tabContainer, tabMasterManager))}
+                >
+                    편집
+                </MenuItem>
+            )}
             <MenuItem
                 onClick={() => requireTabPassword(() => tabMasterManager.hideTab(selectedTabId))}
                 onOKActionDescription={`"${tabTitle}" 숨기기`}
