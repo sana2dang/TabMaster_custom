@@ -1,130 +1,87 @@
-![Version Badge](https://img.shields.io/github/v/release/Tormak9970/TabMaster?label=version)
-[![License Badge](https://img.shields.io/github/license/Tormak9970/TabMaster)](LICENSE)
-![Decky Loader](https://img.shields.io/badge/dynamic/json?url=https://plugins.deckbrew.xyz/plugins?query=TabMaster&query=$[:1].downloads&suffix=%20installs&label=decky&color=3ea6a3)
-[![Crowdin](https://badges.crowdin.net/tabmaster/localized.svg)](https://crowdin.com/project/tabmaster)
-![No AI](https://img.shields.io/badge/Made%20by%20people,%20for%20people-F54927)
+[![License Badge](https://img.shields.io/github/license/sana2dang/TabMaster_custom)](LICENSE)
+![Version Badge](https://img.shields.io/github/v/release/sana2dang/TabMaster_custom?include_prereleases&label=version)
 
-# Tab Master
+# TabMaster Custom
 
-A plugin for customizing, adding, and removing Library Tabs.
+Steam Deck 라이브러리 탭을 **비밀번호로 잠가서** 숨기고 보이게 하는 Decky Loader 플러그인입니다.
 
-![Main View](./assets/thumbnail.png)
+[TabMaster](https://github.com/Tormak9970/TabMaster)를 개인용으로 수정한 포크이며, 원본 TabMaster와는 별개의 플러그인(`TabMasterCustom`)으로 설치됩니다.
 
-# Overview
+# 주요 기능
 
-TabMaster allows you to have full control over your library tabs! You can hide, filter, reorder them as you please.
+- **비밀번호 보호** – 탭을 숨기거나 다시 보이게 할 때마다 비밀번호를 물어봅니다. 비밀번호가 틀리면 탭은 바뀌지 않습니다.
+- **간단한 QAM 화면** – Quick Access Menu에는 탭 목록(탭마다 `Hide` 버튼)과 숨긴 탭 목록(탭마다 `Show` 버튼)만 표시됩니다.
+- **탭 순서 변경** – QAM 탭 목록이나 라이브러리 탭 메뉴에서 순서를 바꿀 수 있습니다. (비밀번호 필요 없음)
+- **라이브러리 탭 메뉴** – 라이브러리에서 탭 메뉴를 열면 `Reorder Tabs`, `Unhide Tabs`, `Hide`만 표시됩니다.
+- **구형 Decky Loader 지원** – `findVar`가 없는 이전 버전 Decky Loader에서도 동작합니다.
 
-# Using the plugin
+원본 TabMaster에서 제거된 기능: 탭 추가 / Quick Tab 추가 / 공유 탭 보기, 설정 백업·복원, 탭 프로필 관리, 설정 화면 열기, 탭별 편집 메뉴.
 
-Once you have installed TabMaster, open it in the Quick Access Menu (QAM), where you can reorder, hide and add tabs!
+# 예시 화면
 
-# Installation
+> 아래 이미지는 화면 구성을 설명하기 위한 예시(목업)이며, 실제 Steam Deck 화면과 모양이 조금 다를 수 있습니다.
 
-## Decky Store
+### Quick Access Menu
 
-This is the preferred way to install TabMaster.
+탭 목록에서 `Hide`를 누르면 탭이 숨겨지고, 아래 **Hidden Tabs**에서 `Show`를 누르면 다시 보입니다.
 
-### Steps
+<img src="./assets/custom/qam.png" alt="QAM 예시 화면" width="360" />
 
-1. [Install the Decky plugin loader](https://github.com/SteamDeckHomebrew/decky-loader#installation)
-2. Use the built in plugin store to download the Tab Master Plugin
-    - If you want the bleeding edge version, use Decky's Testing Store
+### 비밀번호 입력
 
-## From Zip
+`Hide` / `Show`를 누르면 비밀번호 입력 창이 뜹니다.
 
-This is the best way to get fixes for TabMaster early if you're having issues
+<img src="./assets/custom/password.png" alt="비밀번호 입력 예시 화면" width="560" />
 
-### Steps
+### 라이브러리 탭 메뉴
 
-1. Go into **Desktop Mode** on your device, and open your preferred browser
-2. Go to https://github.com/Tormak9970/TabMaster/releases/latest
-3. Download the file `TabMaster_vX.X.X.zip` (ex: `TabMaster_v2.15.0.zip`), and save it somewhere easy to remember
-4. Go back to **Game Mode**
-5. Open Decky's Settings menu
-6. On the **General** tab, scroll down and make sure you have **Developer mode** toggled on
-7. Go to the **Developer** tab
-8. Click **Install Plugin from ZIP File**, and browse to where you downloaded the zip file earlier
+라이브러리 화면에서 탭 메뉴를 열면 순서 변경, 숨긴 탭 다시 보이기, 현재 탭 숨기기만 할 수 있습니다.
 
-# Features
+<img src="./assets/custom/library.png" alt="라이브러리 탭 메뉴 예시 화면" width="560" />
 
-Features Include:<br/>
+# 비밀번호 설정
 
-- Making custom tabs with editable filters
-- Hiding default and custom tabs
-- Reordering default and custom tabs
+비밀번호는 플러그인 폴더의 `config.json`에 저장됩니다. 기본 비밀번호는 `deck`입니다.
 
-Available Filters:
+```
+~/homebrew/plugins/TabMasterCustom/config.json
+```
 
-- **Collection** - Selects apps that are in a certain Steam Collection.
-- **Installed** - Selects apps that are installed/uninstalled.
-- **Regex** - Selects apps whose titles match a [regular expression](https://medium.com/factory-mind/regex-tutorial-a-simple-cheatsheet-by-examples-649dc1c3f285) (for testing, use [this website](https://regexr.com/)).
-- **Friends** - Selects apps that are also owned by any/all listed friends.
-- **Tags** - Selects apps that have any/all specific tags.
-- **Whitelist** - Selects apps that are added to the list.
-- **Blacklist** - Selects apps that are not added to the list.
-- **Merge** - Selects apps that pass a subgroup of filters.
-- **Platform** - Selects Steam or non-Steam apps.
-- **Deck Compatibility** - Selects apps that have a specific Steam Deck compatibilty status.
-- **SteamOS Compatibility** - Selects apps that have a specific SteamOS compatibilty status.
-- **Review Score** - Selects apps that are greater/less than the provided metacritic/steam review score.
-- **Time Played** - Selects apps that have a play time greater/less than the provided time.
-- **Size on Disk** - Selects apps that have an install size greater/less than the provided size.
-- **Release Date** - Selects apps that were released before/after the provided date.
-- **Last Played** - Selects apps that were last played before/after the provided date.
-- **Demo** - Selects apps that are/aren't demos.
-- **Coming Soon** - Selects apps that are/aren't coming soon.
-- **Streamable** - Selects apps that can/can't be streamed from another computer.
-- **Steam Features** - Selects apps that support specific Steam Features.
-- **MicroSD Card** - Selects apps that are present on the inserted/specific MicroSD Card.
-- **Install Folder** - Selects apps that are present on the specific install folder.
+```json
+{
+  "password": "deck"
+}
+```
 
-If you want us to add another filter, please open a filter request [here](https://github.com/Tormak9970/TabMaster/issues/new/choose).
+- 파일이 없으면 플러그인이 시작될 때 기본 비밀번호로 자동 생성됩니다.
+- 비밀번호를 확인할 때마다 파일을 새로 읽기 때문에, 파일을 수정하면 재시작 없이 바로 적용됩니다.
+- 파일을 읽을 수 없거나 `password` 값이 문자열이 아니면 기본 비밀번호 `deck`을 사용합니다.
 
-Filter Examples can be found [here](./docs/FilterExamples.md)
+> 플러그인 폴더는 root 권한이므로, 데스크톱 모드에서 `sudo` 등으로 편집해야 할 수 있습니다.
 
-# Contributing
+# 설치 (ZIP 파일)
 
-If you're interested in fixing a bug, submitting a new feature, or just helping out, please read the [Contributor Guidelines](./Contributing.md)
+1. Steam Deck을 **데스크톱 모드**로 전환하고 브라우저를 엽니다.
+2. https://github.com/sana2dang/TabMaster_custom/releases 에서 최신 `TabMasterCustom_vX.X.X-custom.N.zip`을 내려받습니다.
+3. **게임 모드**로 돌아갑니다.
+4. Decky 설정 → **General** 탭에서 **Developer mode**를 켭니다.
+5. **Developer** 탭에서 **Install Plugin from ZIP File**을 누르고 내려받은 zip 파일을 선택합니다.
+6. 설치 후 `config.json`에서 비밀번호를 원하는 값으로 바꿉니다.
 
-## Translations
+> 원본 TabMaster와 함께 설치하면 두 플러그인이 같은 탭을 동시에 건드리므로, 원본 TabMaster는 끄거나 제거하는 것을 권장합니다.
 
-Know a language? You can help improve TabMaster's translations without writing any code. See [How to help the project by improving a language you know](./docs/Translating.md).
+# 빌드
+
+```bash
+npx -y pnpm@10 install --frozen-lockfile
+npx -y pnpm@10 build
+```
+
+빌드 결과는 `dist/index.js`이며, 배포 zip에는 `TabMasterCustom/` 폴더 아래 `plugin.json`, `package.json`, `dist/index.js`, `main.py`, `config.json`, `README.md`, `LICENSE`가 들어갑니다.
 
 # Credits
 
-**Localisation:**
-https://crowdin.com/project/tabmaster
-| Language | Translators | ![total progress](https://badges.crowdin.net/tabmaster/localized.svg) |
-| - | - | -: |
-| Čeština | | |
-| Dansk | | |
-| Deutsch | Schneppi, pingpong6004 | |
-| Suomi | | |
-| Ελληνικά | | |
-| Español-España | Sebastian Guardo Lugo | |
-| Español-Latinoamérica | | |
-| Français | tonymlcz | |
-| Italiano | Lemon64k | |
-| 日本語 | | |
-| 한국어 | | |
-| Nederlands | | |
-| Polski | | |
-| Português | | |
-| Português-Brasil | Alberto Eberhardt | |
-| Română | | |
-| Русский | Vladimir Budylnikov | |
-| Svenska | | |
-| Türkçe | | |
-| Українська | Костя | |
-| 简体中文 | Charles Lew | |
-| 正體中文 | | |
-| Norsk | | |
-| ไทย | | |
-| Tiếng Việt | | |
-
-## Completion Chart
-
-[![Completion Chart](https://badges.awesome-crowdin.com/translation-16478645-937533.png)](https://badges.awesome-crowdin.com/translation-16478645-937533.png)
+원본 [TabMaster](https://github.com/Tormak9970/TabMaster)는 Travis Lane (Tormak)와 Jessebofill이 만들었습니다. 이 포크는 원본 코드를 바탕으로 기능을 줄이고 비밀번호 보호를 추가한 것입니다.
 
 # Licensing
 
