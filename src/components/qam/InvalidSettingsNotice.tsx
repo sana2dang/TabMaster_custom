@@ -14,7 +14,7 @@ export const InvalidSettingsNotice = ({ onOk, children }: InvalidSettingsAlertPr
     const onConfirm = () => {
         showModal(
             <DestructiveModal onOK={onOk} strTitle={'탭 초기화'}>
-                {'탭을 초기화할까요? ~/homebrew/settings/TabMaster 에 백업이 만들어집니다.'}
+                {'탭을 초기화할까요? ~/homebrew/settings/TabMasterCustom 에 백업이 만들어집니다.'}
             </DestructiveModal>
         )
     }

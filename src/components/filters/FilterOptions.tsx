@@ -160,7 +160,7 @@ const RegexFilterOptions = ({
 
     return (
         <Field
-            label='Regex'
+            label={t('LABEL_REGEX_FILTER', 'Regex')}
             description={
                 <TextField
                     value={filter.params.regex}
